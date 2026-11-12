@@ -35,7 +35,8 @@ VALUES
     (3, 1,    'Conference', 'Workshop',    '2026-10-15', '2026-10-15',1015, 1130, 'Blue',  'Intro to SQL Workshop'),
     (4, NULL, 'Meeting',    NULL,          '2026-11-03', '2026-11-3',  0830, 1000, NULL,   'Project Planning'),
     (5, NULL, 'Birthday',   NULL,          '2026-12-20', '2026-12-20', 1730, 2000, Null,'Alex''s Birthday Dinner'),
-    (6, NULL, 'Rec', 'Basketball', '2027-03-12', '2027-03-15', 1000, 1200, 'Red','Basketball Tryouts');
+    (6, NULL, 'Rec', 'Basketball', '2027-03-12', '2027-03-15', 1000, 1200, 'Red','Basketball Tryouts'),
+    (7,Null,'Food',Null,'2027-03-12', '2027-03-12',0500,0630,'Green','Supper with the In Laws');
 
 # ALTER TABLE SkillsAssessmentSquashTechnical
 #     ADD PRIMARY KEY (id);
