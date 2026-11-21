@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">Add/Edit Event</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<div class="container has-text-centered">
+    <h2 class="title is-2" th:if="${event.eventId != null}">Edit Event</h2>
+    <h2 class="title is-2" th:if="${event.eventId == null}">Add Event</h2>
+
+    <!-- Business validation errors (rules spanning several fields) -->
+    <ul th:if="${businessErrors != null and !#lists.isEmpty(businessErrors)}" style="display:inline-block;text-align:left">
+        <li class="cd" th:each="err : ${businessErrors}" th:text="${err}"></li>
+    </ul>
+
+    <form th:action="@{/events/submit}" th:object="${event}" method="post" class="wbb"
+          style="display:block;text-align:left!important;width:fit-content;margin:0 auto">
+
+        <input type="hidden" th:field="*{eventId}"/>
+
+        <p>
+            <label for="eventName">Name:</label>
+            <input type="text" id="eventName" th:field="*{eventName}"/>
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('eventName')}" th:errors="*{eventName}"></p>
+
+        <p>
+            <label for="eventParentId">Parent event:</label>
+            <select id="eventParentId" th:field="*{eventParentId}">
+                <option value="">None (top-level event)</option>
+                <option th:each="p : ${parentOptions}" th:value="${p.eventId}"
+                        th:text="${p.eventName + ' (' + p.eventStartDate + ')'}"></option>
+            </select>
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('eventParentId')}" th:errors="*{eventParentId}"></p>
+
+        <p>
+            <label for="eventType">Type:</label>
+            <input type="text" id="eventType" th:field="*{eventType}"/>
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('eventType')}" th:errors="*{eventType}"></p>
+
+        <p>
+            <label for="eventSubtype">Subtype (optional):</label>
+            <input type="text" id="eventSubtype" th:field="*{eventSubtype}"/>
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('eventSubtype')}" th:errors="*{eventSubtype}"></p>
+
+        <p>
+            <label for="eventStartDate">Start date:</label>
+            <input type="date" id="eventStartDate" th:field="*{eventStartDate}"/>
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('eventStartDate')}" th:errors="*{eventStartDate}"></p>
+
+        <p>
+            <label for="eventEndDate">End date:</label>
+            <input type="date" id="eventEndDate" th:field="*{eventEndDate}"/>
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('eventEndDate')}" th:errors="*{eventEndDate}"></p>
+
+        <p>
+            <label for="eventStartTime">Start time (HHMM, e.g. 0930):</label>
+            <input type="number" id="eventStartTime" th:field="*{eventStartTime}" min="0" max="2359"/>
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('eventStartTime')}" th:errors="*{eventStartTime}"></p>
+
+        <p>
+            <label for="eventEndTime">End time (HHMM, e.g. 1030):</label>
+            <input type="number" id="eventEndTime" th:field="*{eventEndTime}" min="0" max="2359"/>
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('eventEndTime')}" th:errors="*{eventEndTime}"></p>
+
+        <p>
+            <label for="eventColour">Colour (optional):</label>
+            <input type="text" id="eventColour" th:field="*{eventColour}"/>
+        </p>
+        <p class="cd" th:if="${#fields.hasErrors('eventColour')}" th:errors="*{eventColour}"></p>
+
+        <button type="submit" style="display:block;margin-top:24px!important" class="centered">Submit</button>
+        <a th:href="@{/events}" style="display:block;margin-top:12px">Cancel</a>
+    </form>
+</div>
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>
