@@ -20,4 +20,7 @@ public interface EventRepository extends JpaRepository<Event, Integer> {
 
     /** @return true if at least one event has this event as its parent */
     boolean existsByEventParentId(Integer eventParentId);
+
+    /** @return events whose name contains the text (used by GraphQL) */
+    List<Event> findByEventNameContainingIgnoreCase(String name);
 }

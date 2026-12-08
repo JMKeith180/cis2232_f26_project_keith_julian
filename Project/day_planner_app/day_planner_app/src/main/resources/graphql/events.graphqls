@@ -1,0 +1,36 @@
+type Event {
+  eventId: Int
+  eventParentId: Int
+  eventType: String
+  eventSubtype: String
+  eventStartDate: String
+  eventEndDate: String
+  eventStartTime: Int
+  eventEndTime: Int
+  eventColour: String
+  eventName: String
+}
+
+input EventInput {
+  eventParentId: Int
+  eventType: String!
+  eventSubtype: String
+  eventStartDate: String!
+  eventEndDate: String!
+  eventStartTime: Int!
+  eventEndTime: Int!
+  eventColour: String
+  eventName: String!
+}
+
+extend type Query {
+  events: [Event!]!
+  eventById(id: Int!): Event
+  eventsByName(name: String!): [Event!]!
+}
+
+extend type Mutation {
+  createEvent(input: EventInput!): Event!
+  updateEvent(id: Int!, input: EventInput!): Event!
+  deleteEvent(id: Int!): Boolean!
+}

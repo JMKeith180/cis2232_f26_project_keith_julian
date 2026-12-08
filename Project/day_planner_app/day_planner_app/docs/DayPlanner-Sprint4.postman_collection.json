@@ -1,0 +1,352 @@
+{
+  "info": {
+    "name": "Day Planner - Sprint 4 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 Get all events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/EventService/v1/events"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 or 204', () => pm.expect([200,204]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2 Add event (valid) -> 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/EventService/v1/events"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventName\": \"Postman test event\",\n  \"eventType\": \"Meeting\",\n  \"eventSubtype\": \"Planning\",\n  \"eventStartDate\": \"2026-12-10\",\n  \"eventEndDate\": \"2026-12-10\",\n  \"eventStartTime\": 930,\n  \"eventEndTime\": 1030,\n  \"eventColour\": \"lightblue\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set('eventId', pm.response.json().eventId);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3 Get one event",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/EventService/v1/events/{{eventId}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4 Add event (invalid) -> 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/EventService/v1/events"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventName\": \"\",\n  \"eventType\": \"Meeting\",\n  \"eventSubtype\": \"Planning\",\n  \"eventStartDate\": \"2026-12-10\",\n  \"eventEndDate\": \"2026-12-09\",\n  \"eventStartTime\": 930,\n  \"eventEndTime\": 1030,\n  \"eventColour\": \"lightblue\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('400 Bad Request', () => pm.response.to.have.status(400));",
+              "pm.test('errors listed', () => pm.expect(pm.response.json().errors.length).to.be.above(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5 Update event",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/EventService/v1/events/{{eventId}}"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventName\": \"Postman test event (updated)\",\n  \"eventType\": \"Meeting\",\n  \"eventSubtype\": \"Planning\",\n  \"eventStartDate\": \"2026-12-10\",\n  \"eventEndDate\": \"2026-12-10\",\n  \"eventStartTime\": 930,\n  \"eventEndTime\": 1030,\n  \"eventColour\": \"lightblue\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "6 Get one (unknown id) -> 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/EventService/v1/events/999999"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('404 Not Found', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "7 Delete event",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/EventService/v1/events/{{eventId}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8 Delete again -> 404",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/EventService/v1/events/{{eventId}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('404 Not Found', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "9 Secured get all - NO token -> 401",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/apisecure/EventService/v1/events"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Secured get all - bad token -> 401",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer not.a.real.token"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/apisecure/EventService/v1/events"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('401 Unauthorized', () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Secured get all - valid Google JWT -> 200",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/apisecure/EventService/v1/events"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 or 204', () => pm.expect([200,204]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 GraphQL - view events",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/graphql"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"{ events { eventId eventName eventType eventStartDate eventStartTime } }\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 GraphQL - add event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/graphql"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation($input: EventInput!) { createEvent(input: $input) { eventId eventName } }\",\n  \"variables\": {\n    \"input\": {\n      \"eventName\": \"Postman test event\",\n      \"eventType\": \"Meeting\",\n      \"eventSubtype\": \"Planning\",\n      \"eventStartDate\": \"2026-12-10\",\n      \"eventEndDate\": \"2026-12-10\",\n      \"eventStartTime\": 930,\n      \"eventEndTime\": 1030,\n      \"eventColour\": \"lightblue\"\n    }\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 OK', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "eventId",
+      "value": "1"
+    },
+    {
+      "key": "token",
+      "value": "PASTE_GOOGLE_ID_TOKEN_HERE"
+    }
+  ]
+}

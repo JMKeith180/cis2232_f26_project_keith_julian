@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">API Client</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<div class="container my-4">
+    <h2 class="mb-3 text-center title">Events API Client</h2>
+    <p class="text-center">Calls the REST service at <code>/api/EventService/v1/events</code> from the browser.</p>
+
+    <div class="row">
+        <div class="col-md-5">
+            <h4>Add an event (POST)</h4>
+            <form id="eventForm" onsubmit="return false;">
+                <input class="form-control" id="eventName" placeholder="Name"/>
+                <input class="form-control" id="eventType" placeholder="Type"/>
+                <input class="form-control" id="eventSubtype" placeholder="Subtype (optional)"/>
+                <input class="form-control" id="eventStartDate" placeholder="Start date yyyy-MM-dd"/>
+                <input class="form-control" id="eventEndDate" placeholder="End date yyyy-MM-dd"/>
+                <input class="form-control" id="eventStartTime" placeholder="Start time HHMM (e.g. 930)"/>
+                <input class="form-control" id="eventEndTime" placeholder="End time HHMM (e.g. 1030)"/>
+                <input class="form-control" id="eventColour" placeholder="Colour (optional)"/>
+                <input class="form-control" id="eventParentId" placeholder="Parent event id (optional)"/>
+                <button class="btn btn-primary" onclick="addEvent()">Add</button>
+            </form>
+            <hr/>
+            <h4>Get one / delete</h4>
+            <input class="form-control" id="oneId" placeholder="Event id"/>
+            <button class="btn btn-default" onclick="getOne()">Get one</button>
+            <button class="btn btn-danger" onclick="deleteOne()">Delete</button>
+            <hr/>
+            <h4>Secured service (JWT)</h4>
+            <input class="form-control" id="token" placeholder="Paste a Google ID token (blank = no token)"/>
+            <button class="btn btn-default" onclick="getSecured()">Get all (secured)</button>
+        </div>
+        <div class="col-md-7">
+            <button class="btn btn-success" onclick="getAll()">Get all events</button>
+            <h4>Response: <span id="status"></span></h4>
+            <pre id="output" style="max-height: 500px; overflow: auto;"></pre>
+        </div>
+    </div>
+</div>
+<script>
+    const OPEN = '/api/EventService/v1/events';
+    const SECURE = '/apisecure/EventService/v1/events';
+
+    async function call(url, options) {
+        const status = document.getElementById('status');
+        const output = document.getElementById('output');
+        try {
+            const response = await fetch(url, options);
+            status.textContent = 'HTTP ' + response.status;
+            const text = await response.text();
+            try {
+                output.textContent = text ? JSON.stringify(JSON.parse(text), null, 2) : '(no body)';
+            } catch (e) {
+                output.textContent = text;
+            }
+        } catch (e) {
+            status.textContent = 'call failed';
+            output.textContent = String(e);
+        }
+    }
+
+    function value(id) { return document.getElementById(id).value.trim(); }
+
+    function numberOrText(text) {
+        return /^\d+$/.test(text) ? parseInt(text, 10) : text;
+    }
+
+    function getAll() { call(OPEN); }
+    function getOne() { call(OPEN + '/' + encodeURIComponent(value('oneId'))); }
+    function deleteOne() { call(OPEN + '/' + encodeURIComponent(value('oneId')), {method: 'DELETE'}); }
+
+    function getSecured() {
+        const token = value('token');
+        call(SECURE, token ? {headers: {'Authorization': 'Bearer ' + token}} : {});
+    }
+
+    function addEvent() {
+        const event = {
+            eventName: value('eventName'),
+            eventType: value('eventType'),
+            eventStartDate: value('eventStartDate'),
+            eventEndDate: value('eventEndDate'),
+            eventStartTime: numberOrText(value('eventStartTime')),
+            eventEndTime: numberOrText(value('eventEndTime'))
+        };
+        if (value('eventSubtype')) event.eventSubtype = value('eventSubtype');
+        if (value('eventColour')) event.eventColour = value('eventColour');
+        if (value('eventParentId')) event.eventParentId = numberOrText(value('eventParentId'));
+        call(OPEN, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(event)
+        });
+    }
+</script>
+</body>
+<footer th:replace="fragments/footer :: footer"></footer>
+</html>

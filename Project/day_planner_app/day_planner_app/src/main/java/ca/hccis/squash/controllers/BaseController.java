@@ -65,4 +65,12 @@ public class BaseController {
     public String about() {
         return "other/about";
     }
+
+    /**
+     * Sprint 4 - browser client for testing the event REST services.
+     */
+    @RequestMapping("/apiclient")
+    public String apiClient() {
+        return "other/apiclient";
+    }
 }
