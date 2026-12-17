@@ -334,3 +334,45 @@ Arrange invoice list tittle and add button
 .tableStyles td:last-child {
     padding-right: 10px;
 }
+/* ===== Calendar and day planner pages (2026-12-17) ===== */
+.cal-select { display: inline-flex !important; align-items: center; gap: 8px; margin-bottom: 12px }
+.cal-select a { font-size: 22px; padding: 0 8px }
+.cal-select button { margin-top: 0 !important }
+.cal-select input { width: 90px }
+.cal-month { font-size: 1.4rem; font-weight: bold; margin: 12px 0 4px 0 }
+.cal-grid { display: table !important; width: 100%; max-width: 1000px; margin: 12px auto;
+    border-collapse: collapse; background: #fff; table-layout: fixed }
+.cal-grid th { text-align: center !important; background: var(--main-color-dark); color: var(--main-color-text) !important;
+    padding: 6px !important }
+.cal-grid td { border: 1px solid #ccc; height: 95px; vertical-align: top; padding: 4px !important; text-align: left }
+.cal-grid tr:nth-child(even) { background-color: transparent }
+.cal-grid td.cal-blank { background: #f3f3f3 }
+.cal-grid td.cal-today { background: #e8fbe8 }
+.cal-daynum { font-weight: bold; font-size: .85rem }
+.cal-event { display: block; margin-top: 3px; padding: 1px 4px; font-size: .75rem; background: #f7f7f7;
+    border-left: 5px solid var(--main-color-primary); border-radius: 3px; color: #000 !important;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.cal-event:hover { background: #ddd }
+.cal-parent { display: inline-block; background: #fff; padding: 6px 12px; border-left: 8px solid var(--main-color-primary);
+    border-radius: 4px }
+.cal-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; border: 1px solid #999 }
+.cal-hint { font-size: .85rem; margin-top: 10px }
+.planner-row td { padding-right: 24px !important }
+
+/* ===== Sprint 5 - event list and add/edit form formatting ===== */
+.nowrap { white-space: nowrap }
+.event-search { display: flex !important; justify-content: center; align-items: center; gap: 8px;
+    width: fit-content; margin: 0 auto 12px auto }
+.event-search button { margin-top: 0 !important }
+.event-search input { width: 220px }
+.event-table { background: #fff; padding: 10px; border-radius: 8px }
+.event-table td { padding: 6px 10px !important; vertical-align: middle }
+.event-form { display: grid !important; grid-template-columns: max-content 260px; gap: 10px 14px;
+    align-items: start; width: fit-content; margin: 0 auto; text-align: left }
+.event-form > label { font-weight: bold; padding-top: 4px; text-align: right; margin-right: 0 }
+.event-form input, .event-form select { width: 100%; padding: 3px 6px; box-sizing: border-box }
+.event-form .cd { margin: 2px 0 0 0; font-size: .85rem }
+.event-form-buttons { grid-column: 1 / span 2; display: flex; justify-content: center; gap: 12px; margin-top: 8px }
+.event-form-buttons .button { margin-top: 0 !important }
+.business-errors { display: inline-block; text-align: left; background: #fff; padding: 8px 16px; border-radius: 6px;
+    margin-bottom: 12px }

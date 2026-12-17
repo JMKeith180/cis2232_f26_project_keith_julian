@@ -1,6 +1,7 @@
 package ca.hccis.squash.repositories;
 
 import ca.hccis.squash.jpa.entity.Event;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -21,6 +22,19 @@ public interface EventRepository extends JpaRepository<Event, Integer> {
     /** @return true if at least one event has this event as its parent */
     boolean existsByEventParentId(Integer eventParentId);
 
+    /** @return the child events of a parent, shown on its day planner page */
+    List<Event> findByEventParentId(Integer eventParentId);
+
     /** @return events whose name contains the text (used by GraphQL) */
     List<Event> findByEventNameContainingIgnoreCase(String name);
+
+    /**
+     * Sprint 5 - search by a field other than the id. Used by the search box on the event list page.
+     *
+     * @param name text to find in the event name (case ignored)
+     * @param type text to find in the event type (case ignored)
+     * @param sort the order of the results
+     * @return events whose name or type contains the text
+     */
+    List<Event> findByEventNameContainingIgnoreCaseOrEventTypeContainingIgnoreCase(String name, String type, Sort sort);
 }

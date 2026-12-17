@@ -5,7 +5,7 @@
 <nav th:fragment="navbar" class="navbar nav" role="navigation" aria-label="main navigation">
     <div class="navbar-brand">
         <a th:href="@{/}" class="vert-align">
-            <img src="/images/ic_launcher.png" class="logo"></span>
+            <img src="/images/ic_launcher.png" class="logo" alt="Day Planner App"/>
         </a>
 
         <a role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false" id="burg"
@@ -19,6 +19,12 @@
     <div id="navbarBasicExample" class="navbar-menu">
         <div class="navbar-end">
             <div class="navbar-item has-dropdown is-hoverable">
+                <a th:href="@{/calendar}" href="/calendar" class="accent navbar-link" th:text="#{label.calendar}">Calendar</a>
+                <div class="accent-background navbar-dropdown">
+                    <a th:href="@{/calendar}" class="accent navbar-item">This Month</a>
+                </div>
+            </div>
+            <div class="navbar-item has-dropdown is-hoverable">
                 <a th:href="@{/events}" href="/events" class="accent navbar-link">Events</a>
                 <div class="accent-background navbar-dropdown">
                     <a th:href="@{/events}" class="accent navbar-item">View</a>
@@ -26,36 +32,21 @@
                 </div>
             </div>
             <div class="navbar-item has-dropdown is-hoverable">
-                <a th:href="@{/skillsassessmentsquashtechnical}" href="/skillsassessmentsquashtechnical/" class="accent navbar-link">Assessments</a>
+                <a th:href="@{/report}" href="/report" class="accent navbar-link">Reports</a>
                 <div class="accent-background navbar-dropdown">
-                    <a th:href="@{/skillsassessmentsquashtechnical}" class="accent navbar-item">View</a>
-                    <a th:href="@{/skillsassessmentsquashtechnical/list/edit}" class="accent navbar-item">List Edit</a>
+                    <a th:href="@{/report/events/month}" class="accent navbar-item"
+                       th:text="#{label.report.events.month}">Events by month</a>
                 </div>
             </div>
-            <div class="navbar-end">
-                <div class="navbar-item has-dropdown is-hoverable">
-                    <a th:href="@{/report}" href="/about" class="accent navbar-link">Reports</a>
-                    <div class="accent-background navbar-dropdown">
-                        <a th:href="@{/report/squash/name}" class="accent navbar-item"
-                           th:text="#{label.report.athlete.assessor.report}">Name report-placeholder</a>
-                        <a th:href="@{/report/squash/score}" class="accent navbar-item"
-                           th:text="#{label.report.score.range}">Score range report-placeholder</a>
-                        <a th:href="@{/report/events/month}" class="accent navbar-item"
-                           th:text="#{label.report.events.month}">Events by month</a>
-                    </div>
-                </div>
-                <div class="navbar-end">
-                    <div class="navbar-item has-dropdown is-hoverable">
-                        <a th:href="@{/about}" href="/about" class="accent navbar-link">Other</a>
-                        <div class="accent-background navbar-dropdown">
-                            <a th:href="@{/about}" href="/about" class="accent navbar-item">About</a>
-                            <hr class="navbar-divider">
-                            <a th:href="@{/pirate}" href="/pirate" class="accent navbar-item">Pirate</a>
-                            <a th:href="@{/apiclient}" class="accent navbar-item">API Client</a>
-                            <a href="/swagger-ui.html" class="accent navbar-item">Swagger</a>
-                            <a href="/graphiql" class="accent navbar-item">GraphiQL</a>
-                        </div>
-                    </div>
+            <div class="navbar-item has-dropdown is-hoverable">
+                <a th:href="@{/about}" href="/about" class="accent navbar-link">Other</a>
+                <div class="accent-background navbar-dropdown">
+                    <a th:href="@{/about}" href="/about" class="accent navbar-item">About</a>
+                    <hr class="navbar-divider">
+                    <a th:href="@{/pirate}" href="/pirate" class="accent navbar-item">Pirate</a>
+                    <a th:href="@{/apiclient}" class="accent navbar-item">API Client</a>
+                    <a href="/swagger-ui.html" class="accent navbar-item">Swagger</a>
+                    <a href="/graphiql" class="accent navbar-item">GraphiQL</a>
                 </div>
             </div>
         </div>

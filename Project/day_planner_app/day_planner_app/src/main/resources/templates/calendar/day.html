@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">Day Planner</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<div class="container has-text-centered">
+    <h2 class="title is-2" th:text="${parent.eventName}">Event</h2>
+    <p class="cal-parent" th:title="${distances[parent.eventId]}"
+       th:style="'border-left-color:' + ${colours[parent.eventId]}">
+        <span th:text="${parent.eventType}">Type</span> &middot;
+        <span th:text="${parent.eventStartDate + ' ' + parent.startTimeText}">start</span> to
+        <span th:text="${parent.eventEndDate + ' ' + parent.endTimeText}">end</span>
+        &middot; <i th:text="${distances[parent.eventId]}">In 3 days</i>
+    </p>
+
+    <h3 class="cal-month">Day planner</h3>
+    <p>Events: <b th:text="${eventCount}">0</b></p>
+
+    <table class="wbb centered" th:if="${eventCount > 0}">
+        <tr>
+            <th>Date</th><th>Time</th><th>Name</th><th>Subtype</th><th></th>
+        </tr>
+        <tr th:each="e : ${events}" th:title="${distances[e.eventId]}" class="planner-row">
+            <td th:text="${e.eventStartDate}"></td>
+            <td th:text="${e.startTimeText + ' - ' + e.endTimeText}"></td>
+            <td><span class="cal-dot" th:style="'background-color:' + ${colours[e.eventId]}"></span>
+                <span th:text="${e.eventName}">Name</span></td>
+            <td th:text="${e.eventSubtype}"></td>
+            <td><a th:href="@{/events/edit/{id}(id=${e.eventId})}" title="Edit"><i class="fas fa-edit"></i></a></td>
+        </tr>
+    </table>
+    <p th:if="${eventCount == 0}">No day planner events for this event yet.</p>
+
+    <p style="margin-top:20px">
+        <a class="button" th:href="@{/events/add(parentId=${parent.eventId})}">Add a day planner event</a>
+        <a class="button" th:if="${backYear != null}"
+           th:href="@{/calendar(year=${backYear},month=${backMonth})}">Back to calendar</a>
+    </p>
+    <p class="cal-hint">Hover over an event to see how far away it is.</p>
+</div>
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

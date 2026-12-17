@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">Calendar</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<div class="container has-text-centered">
+    <h2 class="title is-2" th:text="#{label.calendar}">Calendar</h2>
+    <h2 class="error" th:if="${not #strings.isEmpty(messageError)}" th:text="${messageError}">Error</h2>
+
+    <!-- Month selection -->
+    <form th:action="@{/calendar}" method="get" class="wbb cal-select">
+        <a th:href="@{/calendar(year=${prev.year},month=${prev.monthValue})}" title="Previous month">&laquo;</a>
+        <label for="month">Month:</label>
+        <select id="month" name="month">
+            <option th:each="m : ${#numbers.sequence(1,12)}" th:value="${m}" th:text="${m}"
+                    th:selected="${m == month}"></option>
+        </select>
+        <label for="year">Year:</label>
+        <input id="year" type="number" name="year" th:value="${year}" min="2000" max="2100" required="required"/>
+        <button type="submit">Show</button>
+        <a th:href="@{/calendar(year=${next.year},month=${next.monthValue})}" title="Next month">&raquo;</a>
+    </form>
+
+    <h3 class="cal-month" th:text="${monthName}">December 2026</h3>
+    <p>Events this month: <b th:text="${eventCount}">0</b></p>
+
+    <!-- Month grid -->
+    <table class="cal-grid">
+        <thead>
+        <tr>
+            <th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="week : ${weeks}">
+            <td th:each="day : ${week}" th:classappend="${day.date == null} ? 'cal-blank' : (${day.today} ? 'cal-today' : '')">
+                <div class="cal-daynum" th:if="${day.date != null}" th:text="${day.dayOfMonth}">1</div>
+                <a th:each="e : ${day.events}" class="cal-event"
+                   th:href="@{/calendar/day/{id}(id=${e.eventId})}"
+                   th:title="${e.eventName + ' - ' + distances[e.eventId]}"
+                   th:style="'border-left-color:' + ${colours[e.eventId]}"
+                   th:text="${e.startTimeText + ' ' + e.eventName}">09:00 Event</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Sorted list of the month's events -->
+    <h3 class="cal-month">Events in order</h3>
+    <table class="wbb centered" th:if="${eventCount > 0}">
+        <tr>
+            <th>Start</th><th>End</th><th>Name</th><th>Type</th><th>Day planner events</th>
+        </tr>
+        <tr th:each="e : ${events}" th:title="${distances[e.eventId]}">
+            <td th:text="${e.eventStartDate + ' ' + e.startTimeText}"></td>
+            <td th:text="${e.eventEndDate + ' ' + e.endTimeText}"></td>
+            <td><a th:href="@{/calendar/day/{id}(id=${e.eventId})}" th:text="${e.eventName}">Name</a></td>
+            <td th:text="${e.eventType}"></td>
+            <td th:text="${childCounts[e.eventId]}"></td>
+        </tr>
+    </table>
+    <p th:if="${eventCount == 0}">No events this month.</p>
+    <p class="cal-hint">Hover over an event to see how far away it is. Click it to open its day planner.</p>
+</div>
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

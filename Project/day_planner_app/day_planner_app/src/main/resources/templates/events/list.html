@@ -10,15 +10,26 @@
     <h2 class="mb-3 text-center error" th:if="${not #strings.isEmpty(messageError)}" th:text="${messageError}">Error</h2>
     <h2 class="mb-3 text-center success" th:if="${not #strings.isEmpty(messageSuccess)}" th:text="${messageSuccess}">Success</h2>
 
-    <div class="table-responsive">
+    <!-- Sprint 5: search by name or type (uses the repository search method) -->
+    <form th:action="@{/events}" method="get" class="wbb event-search">
+        <label for="search">Search name or type:</label>
+        <input type="text" id="search" name="search" th:value="${search}" placeholder="e.g. Meeting"/>
+        <button type="submit">Search</button>
+        <a th:if="${search != null}" th:href="@{/events}">Clear</a>
+    </form>
+    <p class="text-center" th:if="${search != null}">
+        <span th:text="${#lists.size(events)}">0</span> event(s) found for "<b th:text="${search}">text</b>"
+    </p>
+
+    <div class="table-responsive event-table">
         <table id="theData" class="table table-striped table-hover align-middle">
             <thead class="table-dark text-center">
             <tr>
                 <th>ID</th>
-                <th>Parent ID</th>
                 <th>Name</th>
                 <th>Type</th>
                 <th>Subtype</th>
+                <th>Parent</th>
                 <th>Start</th>
                 <th>End</th>
                 <th>Colour</th>
@@ -28,37 +39,43 @@
             <tbody>
             <tr th:each="current : ${events}">
                 <td th:text="${current.eventId}"></td>
-                <td th:text="${current.eventParentId}"></td>
                 <td th:text="${current.eventName}"></td>
                 <td th:text="${current.eventType}"></td>
                 <td th:text="${current.eventSubtype}"></td>
-                <td th:text="${current.eventStartDate + ' ' + current.startTimeText}"></td>
-                <td th:text="${current.eventEndDate + ' ' + current.endTimeText}"></td>
-                <td th:text="${current.eventColour}"></td>
-                <td class="text-center">
+                <td>
+                    <a th:if="${current.eventParentId != null}"
+                       th:href="@{/calendar/day/{id}(id=${current.eventParentId})}"
+                       th:text="${'#' + current.eventParentId}" title="Open the parent's day planner">#1</a>
+                </td>
+                <td class="nowrap" th:text="${current.eventStartDate + ' ' + current.startTimeText}"></td>
+                <td class="nowrap" th:text="${current.eventEndDate + ' ' + current.endTimeText}"></td>
+                <td class="nowrap">
+                    <span th:if="${current.eventColour != null}" class="cal-dot"
+                          th:style="'background-color:' + ${T(ca.hccis.squash.bo.EventCalculationBO).safeColour(current.eventColour)}"></span>
+                    <span th:text="${current.eventColour}"></span>
+                </td>
+                <td class="text-center nowrap">
                     <a th:href="@{/events/edit/{id}(id=${current.eventId})}"
                        class="btn btn-sm btn-outline-primary" title="Edit">
-                        <i class="accent fas fa-edit"></i>
+                        <i class="fas fa-edit"></i>
                     </a>
                     <form th:action="@{/events/delete/{id}(id=${current.eventId})}" method="post"
                           style="display:inline"
                           onsubmit="return confirm('Delete this event?');">
                         <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
-                            <i class="accent fas fa-trash"></i>
+                            <i class="fas fa-trash"></i>
                         </button>
                     </form>
                 </td>
             </tr>
-            <tr th:if="${#lists.isEmpty(events)}">
-                <td colspan="9" class="text-center text-muted py-4">No events found.</td>
-            </tr>
             </tbody>
         </table>
+        <p class="text-center" th:if="${#lists.isEmpty(events)}">No events found.</p>
     </div>
 
     <div class="text-center mt-3">
-        <a th:href="@{/events/add}" class="accent accent-background btn btn-success">
-            <i class="fas fa-plus"></i> Add New Event
+        <a th:href="@{/events/add}" class="button">
+            <i class="fas fa-plus"></i>&nbsp;Add New Event
         </a>
     </div>
 </div>

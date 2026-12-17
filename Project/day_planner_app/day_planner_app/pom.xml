@@ -16,11 +16,11 @@
     <!-- =================================================================== -->
     <!-- Project Metadata                                                    -->
     <!-- =================================================================== -->
-    <groupId>ca.hccis.squash</groupId>
-    <artifactId>squash_skills</artifactId>
+    <groupId>ca.hccis.dayplanner</groupId>
+    <artifactId>day_planner_app</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>squash_skills_w26</name>
-    <description>Squash Skills Application</description>
+    <name>day_planner_app</name>
+    <description>Day Planner App - calendar and day planner</description>
     <packaging>jar</packaging>
 
     <!-- =================================================================== -->
